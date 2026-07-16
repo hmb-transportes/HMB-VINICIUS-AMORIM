@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HMB Maintenance Tool</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Tela de Permissões -->
+    <div id="permissions-screen" class="permissions-screen">
+        <div class="permissions-container">
+            <div class="permissions-logo">
+                <img src="logo.svg" alt="HMB Logo">
+            </div>
+            <h2 class="permissions-title">Bem-vindo ao HMB Maintenance Tool</h2>
+            <p class="permissions-description">
+                Para funcionar completamente, este aplicativo precisa das seguintes permissões:
+            </p>
+            <div class="permissions-list">
+                <div class="permission-item">
+                    <span class="permission-icon">🔔</span>
+                    <span class="permission-text">Notificações</span>
+                </div>
+                <div class="permission-item">
+                    <span class="permission-icon">⚡</span>
+                    <span class="permission-text">Execução em segundo plano</span>
+                </div>
+                <div class="permission-item">
+                    <span class="permission-icon">🌐</span>
+                    <span class="permission-text">Acesso à rede</span>
+                </div>
+                <div class="permission-item">
+                    <span class="permission-icon">💾</span>
+                    <span class="permission-text">Armazenamento local</span>
+                </div>
+                <div class="permission-item">
+                    <span class="permission-icon">🔄</span>
+                    <span class="permission-text">Atualizações automáticas</span>
+                </div>
+                <div class="permission-item">
+                    <span class="permission-icon">🛡️</span>
+                    <span class="permission-text">Permissão de funcionamento completo</span>
+                </div>
+            </div>
+            <button class="authorize-btn" id="authorize-btn">Autorizar e Continuar</button>
+        </div>
+    </div>
+
+    <!-- Tela de Carregamento -->
+    <div id="loading-screen" class="loading-screen hidden">
+        <div class="loading-container">
+            <div class="loading-logo">
+                <img src="logo.svg" alt="HMB Logo">
+                <div class="loading-ring"></div>
+            </div>
+            <p class="loading-text">Carregando HMB Maintenance Tool...</p>
+        </div>
+    </div>
+
+    <!-- Dashboard Principal -->
+    <div id="dashboard" class="dashboard">
+        <div class="sidebar">
+            <div class="logo">
+                <img src="logo.svg" alt="HACK Logo" class="sidebar-logo">
+                <div class="logo-sub">MAINTENANCE</div>
+            </div>
+            <nav class="nav-menu">
+                <button class="nav-btn active" data-section="overview">
+                    <span class="icon">📊</span>
+                    <span>Visão Geral</span>
+                </button>
+                <button class="nav-btn" data-section="analysis">
+                    <span class="icon">🧠</span>
+                    <span>Análise Inteligente</span>
+                </button>
+                <button class="nav-btn" data-section="optimization">
+                    <span class="icon">🚀</span>
+                    <span>Otimização</span>
+                </button>
+                <button class="nav-btn" data-section="cleaning">
+                    <span class="icon">🧹</span>
+                    <span>Limpeza</span>
+                </button>
+                <button class="nav-btn" data-section="repair">
+                    <span class="icon">🔧</span>
+                    <span>Reparos</span>
+                </button>
+                <button class="nav-btn" data-section="network">
+                    <span class="icon">🌐</span>
+                    <span>Rede</span>
+                </button>
+                <button class="nav-btn" data-section="diagnostics">
+                    <span class="icon">🔍</span>
+                    <span>Diagnóstico</span>
+                </button>
+                <button class="nav-btn" data-section="logs">
+                    <span class="icon">📋</span>
+                    <span>Logs</span>
+                </button>
+            </nav>
+            <div class="logout-btn">
+                <button id="logout-btn">🔒 SAIR</button>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <header class="header">
+                <div class="header-title">
+                    <h1 id="section-title">Visão Geral</h1>
+                    <div class="system-status">
+                        <span class="status-dot online"></span>
+                        <span>Sistema Online</span>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button class="quick-btn" id="quick-scan">🔍 Varredura Rápida</button>
+                    <button class="quick-btn primary" id="full-optimization">🚀 Otimização Completa</button>
+                </div>
+            </header>
+
+            <!-- Seção Visão Geral -->
+            <section id="overview-section" class="section active">
+                <div class="score-card">
+                    <div class="score-circle">
+                        <svg class="progress-ring" viewBox="0 0 120 120">
+                            <circle class="progress-ring-bg" cx="60" cy="60" r="54"></circle>
+                            <circle class="progress-ring-fill" cx="60" cy="60" r="54" id="score-ring"></circle>
+                        </svg>
+                        <div class="score-value">
+                            <span id="performance-score">0</span>
+                            <span class="score-label">/100</span>
+                        </div>
+                    </div>
+                    <div class="score-info">
+                        <h2>Pontuação de Desempenho</h2>
+                        <p id="score-description">Clique em "Análise Inteligente" para avaliar seu sistema</p>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">💾</div>
+                        <div class="stat-info">
+                            <h3>Memória RAM</h3>
+                            <div class="stat-value" id="ram-usage">--</div>
+                            <div class="stat-bar">
+                                <div class="stat-bar-fill" id="ram-bar"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">💿</div>
+                        <div class="stat-info">
+                            <h3>Disco</h3>
+                            <div class="stat-value" id="disk-usage">--</div>
+                            <div class="stat-bar">
+                                <div class="stat-bar-fill" id="disk-bar"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🧠</div>
+                        <div class="stat-info">
+                            <h3>CPU</h3>
+                            <div class="stat-value" id="cpu-usage">--</div>
+                            <div class="stat-bar">
+                                <div class="stat-bar-fill" id="cpu-bar"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🔄</div>
+                        <div class="stat-info">
+                            <h3>Processos</h3>
+                            <div class="stat-value" id="process-count">--</div>
+                            <div class="stat-label">ativos</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="quick-actions">
+                    <h3>Ações Rápidas</h3>
+                    <div class="action-grid">
+                        <button class="action-card" data-action="clean-temp">
+                            <span class="action-icon">🧹</span>
+                            <span class="action-title">Limpar Temporários</span>
+                        </button>
+                        <button class="action-card" data-action="flush-dns">
+                            <span class="action-icon">🌐</span>
+                            <span class="action-title">Limpar DNS</span>
+                        </button>
+                        <button class="action-card" data-action="clean-recycle">
+                            <span class="action-icon">🗑️</span>
+                            <span class="action-title">Esvaziar Lixeira</span>
+                        </button>
+                        <button class="action-card" data-action="clean-cache">
+                            <span class="action-icon">💾</span>
+                            <span class="action-title">Limpar Cache</span>
+                        </button>
+                        <button class="action-card" data-action="sfc-scan">
+                            <span class="action-icon">🔧</span>
+                            <span class="action-title">Reparar Arquivos</span>
+                        </button>
+                        <button class="action-card" data-action="restart-explorer">
+                            <span class="action-icon">🔄</span>
+                            <span class="action-title">Reiniciar Explorer</span>
+                        </button>
+                        <button class="action-card" data-action="install-office">
+                            <span class="action-icon">📦</span>
+                            <span class="action-title">Instalar Office</span>
+                        </button>
+                        <button class="action-card" data-action="install-office-auto">
+                            <span class="action-icon">⚡</span>
+                            <span class="action-title">Office Automático</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Seção Análise Inteligente -->
+            <section id="analysis-section" class="section">
+                <div class="analysis-header">
+                    <h2>Análise Inteligente do Sistema</h2>
+                    <p>O sistema analisará automaticamente seu computador e identificará possíveis causas de lentidão</p>
+                </div>
+                <button class="hack-btn large" id="start-analysis">🔍 INICIAR ANÁLISE COMPLETA</button>
+                
+                <div class="analysis-results hidden" id="analysis-results">
+                    <div class="results-grid">
+                        <div class="result-item" id="result-space">
+                            <div class="result-icon">💾</div>
+                            <div class="result-content">
+                                <h4>Espaço em Disco</h4>
+                                <p class="result-status">--</p>
+                            </div>
+                        </div>
+                        <div class="result-item" id="result-startup">
+                            <div class="result-icon">🔄</div>
+                            <div class="result-content">
+                                <h4>Programas de Inicialização</h4>
+                                <p class="result-status">--</p>
+                            </div>
+                        </div>
+                        <div class="result-item" id="result-memory">
+                            <div class="result-icon">🧠</div>
+                            <div class="result-content">
+                                <h4>Uso de Memória</h4>
+                                <p class="result-status">--</p>
+                            </div>
+                        </div>
+                        <div class="result-item" id="result-cpu">
+                            <div class="result-icon">💻</div>
+                            <div class="result-content">
+                                <h4>Uso de CPU</h4>
+                                <p class="result-status">--</p>
+                            </div>
+                        </div>
+                        <div class="result-item" id="result-temp">
+                            <div class="result-icon">🗑️</div>
+                            <div class="result-content">
+                                <h4>Arquivos Temporários</h4>
+                                <p class="result-status">--</p>
+                            </div>
+                        </div>
+                        <div class="result-item" id="result-cache">
+                            <div class="result-icon">📦</div>
+                            <div class="result-content">
+                                <h4>Cache do Sistema</h4>
+                                <p class="result-status">--</p>
+                            </div>
+                        </div>
+                        <div class="result-item" id="result-disk-health">
+                            <div class="result-icon">💿</div>
+                            <div class="result-content">
+                                <h4>Saúde do Disco</h4>
+                                <p class="result-status">--</p>
+                            </div>
+                        </div>
+                        <div class="result-item" id="result-services">
+                            <div class="result-icon">⚙️</div>
+                            <div class="result-content">
+                                <h4>Serviços do Sistema</h4>
+                                <p class="result-status">--</p>
+                            </div>
+                        </div>
+                        <div class="result-item" id="result-updates">
+                            <div class="result-icon">📥</div>
+                            <div class="result-content">
+                                <h4>Atualizações Pendentes</h4>
+                                <p class="result-status">--</p>
+                            </div>
+                        </div>
+                        <div class="result-item" id="result-corrupted">
+                            <div class="result-icon">⚠️</div>
+                            <div class="result-content">
+                                <h4>Arquivos Corrompidos</h4>
+                                <p class="result-status">--</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="recommendations">
+                        <h3>🎯 Recomendações de Otimização</h3>
+                        <div id="recommendations-list"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Seção Otimização -->
+            <section id="optimization-section" class="section">
+                <div class="section-header">
+                    <h2>Otimização do Sistema</h2>
+                    <p>Execute otimizações específicas ou uma otimização completa</p>
+                </div>
+                
+                <div class="optimization-cards">
+                    <div class="opt-card" data-opt="full">
+                        <div class="opt-icon">🚀</div>
+                        <h3>Otimização Completa</h3>
+                        <p>Executa todas as otimizações disponíveis automaticamente</p>
+                        <button class="hack-btn">EXECUTAR</button>
+                    </div>
+                    <div class="opt-card" data-opt="startup">
+                        <div class="opt-icon">🔄</div>
+                        <h3>Otimizar Inicialização</h3>
+                        <p>Gerencia programas que iniciam com o Windows</p>
+                        <button class="hack-btn">EXECUTAR</button>
+                    </div>
+                    <div class="opt-card" data-opt="services">
+                        <div class="opt-icon">⚙️</div>
+                        <h3>Otimizar Serviços</h3>
+                        <p>Desabilita serviços desnecessários</p>
+                        <button class="hack-btn">EXECUTAR</button>
+                    </div>
+                    <div class="opt-card" data-opt="performance">
+                        <div class="opt-icon">⚡</div>
+                        <h3>Modo de Desempenho</h3>
+                        <p>Configura o Windows para máximo desempenho</p>
+                        <button class="hack-btn">EXECUTAR</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Seção Limpeza -->
+            <section id="cleaning-section" class="section">
+                <div class="section-header">
+                    <h2>Limpeza do Sistema</h2>
+                    <p>Remove arquivos desnecessários e libera espaço em disco</p>
+                </div>
+
+                <div class="cleaning-cards">
+                    <div class="clean-card" data-clean="temp">
+                        <div class="clean-icon">🧹</div>
+                        <h3>Arquivos Temporários</h3>
+                        <p>Remove arquivos temporários do Windows e de aplicativos</p>
+                        <div class="clean-info">
+                            <span class="clean-size">Estimado: --</span>
+                        </div>
+                        <button class="hack-btn">LIMPAR</button>
+                    </div>
+                    <div class="clean-card" data-clean="recycle">
+                        <div class="clean-icon">🗑️</div>
+                        <h3>Lixeira</h3>
+                        <p>Esvazia a lixeira do sistema</p>
+                        <div class="clean-info">
+                            <span class="clean-size">Estimado: --</span>
+                        </div>
+                        <button class="hack-btn">LIMPAR</button>
+                    </div>
+                    <div class="clean-card" data-clean="cache">
+                        <div class="clean-icon">📦</div>
+                        <h3>Cache do Windows</h3>
+                        <p>Limpa o cache do sistema e de aplicativos</p>
+                        <div class="clean-info">
+                            <span class="clean-size">Estimado: --</span>
+                        </div>
+                        <button class="hack-btn">LIMPAR</button>
+                    </div>
+                    <div class="clean-card" data-clean="dns">
+                        <div class="clean-icon">🌐</div>
+                        <h3>Cache DNS</h3>
+                        <p>Limpa o cache DNS para resolver problemas de rede</p>
+                        <div class="clean-info">
+                            <span class="clean-size">Instantâneo</span>
+                        </div>
+                        <button class="hack-btn">LIMPAR</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Seção Reparos -->
+            <section id="repair-section" class="section">
+                <div class="section-header">
+                    <h2>Reparos do Sistema</h2>
+                    <p>Repara arquivos corrompidos e resolve problemas do Windows</p>
+                </div>
+
+                <div class="repair-cards">
+                    <div class="repair-card" data-repair="sfc">
+                        <div class="repair-icon">🔧</div>
+                        <h3>Reparar Arquivos do Windows (SFC)</h3>
+                        <p>Verifica e repara arquivos de sistema corrompidos</p>
+                        <div class="repair-time">⏱️ Tempo estimado: 10-30 minutos</div>
+                        <button class="hack-btn">REPARAR</button>
+                    </div>
+                    <div class="repair-card" data-repair="dism">
+                        <div class="repair-icon">🛠️</div>
+                        <h3>Reparar Imagem do Windows (DISM)</h3>
+                        <p>Repara a imagem do sistema Windows</p>
+                        <div class="repair-time">⏱️ Tempo estimado: 5-15 minutos</div>
+                        <button class="hack-btn">REPARAR</button>
+                    </div>
+                    <div class="repair-card" data-repair="chkdsk">
+                        <div class="repair-icon">💾</div>
+                        <h3>Verificar Integridade do Disco (CHKDSK)</h3>
+                        <p>Verifica e repara erros no disco</p>
+                        <div class="repair-time">⏱️ Tempo estimado: 30-60 minutos</div>
+                        <button class="hack-btn">REPARAR</button>
+                    </div>
+                    <div class="repair-card" data-repair="network">
+                        <div class="repair-icon">🌐</div>
+                        <h3>Reparar Configurações de Rede</h3>
+                        <p>Reinicia e reconfigura adaptadores de rede</p>
+                        <div class="repair-time">⏱️ Tempo estimado: 1-2 minutos</div>
+                        <button class="hack-btn">REPARAR</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Seção Rede -->
+            <section id="network-section" class="section">
+                <div class="section-header">
+                    <h2>Configurações de Rede</h2>
+                    <p>Diagnostica e repara problemas de conexão</p>
+                </div>
+
+                <div class="network-cards">
+                    <div class="network-card" data-net="info">
+                        <div class="network-icon">ℹ️</div>
+                        <h3>Informações de Rede</h3>
+                        <p>Mostra configurações detalhadas de rede</p>
+                        <button class="hack-btn">VER</button>
+                    </div>
+                    <div class="network-card" data-net="renew">
+                        <div class="network-icon">🔄</div>
+                        <h3>Renovar IP</h3>
+                        <p>Renova o endereço IP da conexão</p>
+                        <button class="hack-btn">RENOVAR</button>
+                    </div>
+                    <div class="network-card" data-net="ping">
+                        <div class="network-icon">📡</div>
+                        <h3>Testar Conexão</h3>
+                        <p>Testa a conectividade com a internet</p>
+                        <button class="hack-btn">TESTAR</button>
+                    </div>
+                    <div class="network-card" data-net="connections">
+                        <div class="network-icon">🔗</div>
+                        <h3>Conexões Ativas</h3>
+                        <p>Mostra todas as conexões de rede ativas</p>
+                        <button class="hack-btn">VER</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Seção Diagnóstico -->
+            <section id="diagnostics-section" class="section">
+                <div class="section-header">
+                    <h2>Diagnóstico do Sistema</h2>
+                    <p>Obtém informações detalhadas sobre o hardware e software</p>
+                </div>
+
+                <div class="diagnostics-cards">
+                    <div class="diag-card" data-diag="system">
+                        <div class="diag-icon">💻</div>
+                        <h3>Informações do Sistema</h3>
+                        <p>Mostra informações completas do sistema</p>
+                        <button class="hack-btn">VER</button>
+                    </div>
+                    <div class="diag-card" data-diag="processes">
+                        <div class="diag-icon">📋</div>
+                        <h3>Processos Ativos</h3>
+                        <p>Lista todos os processos em execução</p>
+                        <button class="hack-btn">VER</button>
+                    </div>
+                    <div class="diag-card" data-diag="memory">
+                        <div class="diag-icon">🧠</div>
+                        <h3>Uso de Memória</h3>
+                        <p>Mostra uso detalhado da RAM</p>
+                        <button class="hack-btn">VER</button>
+                    </div>
+                    <div class="diag-card" data-diag="disk">
+                        <div class="diag-icon">💿</div>
+                        <h3>Espaço em Disco</h3>
+                        <p>Mostra espaço livre e usado em cada disco</p>
+                        <button class="hack-btn">VER</button>
+                    </div>
+                    <div class="diag-card" data-diag="startup">
+                        <div class="diag-icon">🔄</div>
+                        <h3>Programas de Inicialização</h3>
+                        <p>Lista programas que iniciam com o Windows</p>
+                        <button class="hack-btn">VER</button>
+                    </div>
+                    <div class="diag-card" data-diag="drivers">
+                        <div class="diag-icon">🔧</div>
+                        <h3>Drivers Instalados</h3>
+                        <p>Lista todos os drivers do sistema</p>
+                        <button class="hack-btn">VER</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Seção Logs -->
+            <section id="logs-section" class="section">
+                <div class="section-header">
+                    <h2>Logs do Sistema</h2>
+                    <p>Histórico de todas as operações realizadas</p>
+                </div>
+
+                <div class="logs-container">
+                    <div class="logs-header">
+                        <button class="hack-btn" id="clear-logs">🗑️ Limpar Logs</button>
+                        <button class="hack-btn" id="export-logs">📥 Exportar Logs</button>
+                    </div>
+                    <div class="logs-content" id="logs-content">
+                        <div class="log-entry">
+                            <span class="log-time">--:--:--</span>
+                            <span class="log-type">INFO</span>
+                            <span class="log-message">Aguardando operações...</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Modal de Progresso -->
+            <div class="modal hidden" id="progress-modal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3 id="modal-title">Executando Operação</h3>
+                        <button class="close-btn" id="close-modal">✕</button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="progress-container">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progress-fill"></div>
+                            </div>
+                            <div class="progress-text" id="progress-text">0%</div>
+                        </div>
+                        <div class="operation-info" id="operation-info">
+                            <p id="operation-description">Preparando...</p>
+                        </div>
+                        <div class="logs-output" id="logs-output">
+                            <div class="log-line">Aguardando...</div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="hack-btn" id="cancel-operation">CANCELAR</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal de Resultados -->
+            <div class="modal hidden" id="results-modal">
+                <div class="modal-content large">
+                    <div class="modal-header">
+                        <h3 id="results-title">Resultados</h3>
+                        <button class="close-btn" id="close-results">✕</button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="results-output" id="results-output"></div>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="hack-btn" id="copy-results">📋 Copiar</button>
+                        <button class="hack-btn" id="close-results-btn">FECHAR</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
